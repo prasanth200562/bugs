@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intelligent Bug Analysis</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="login-screen" class="screen"></section>
+      <section id="user-screen" class="screen hidden"></section>
+      <section id="developer-screen" class="screen hidden"></section>
+    </div>
+
+    <template id="login-template">
+      <div class="login-card">
+        <h1>Intelligent Bug Analysis</h1>
+        <p>ML-Powered • TF-IDF • Ensemble Learning</p>
+
+        <div id="login-choice" class="panel">
+          <button id="user-login-btn" class="primary">User Login</button>
+          <button id="developer-start-btn" class="secondary">Developer Login</button>
+        </div>
+
+        <div id="developer-login-form" class="panel hidden">
+          <label>Developer</label>
+          <select id="developer-select"></select>
+          <label>Password</label>
+          <input id="developer-password" type="password" placeholder="Enter developer password" />
+          <div class="row">
+            <button id="dev-back-btn" class="secondary">Back</button>
+            <button id="dev-login-btn" class="primary">Login</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="user-template">
+      <header>
+        <div>
+          <h2>Bug Analysis System</h2>
+          <span class="badge">USER</span>
+        </div>
+        <button id="user-logout" class="secondary">Logout</button>
+      </header>
+
+      <nav id="user-tabs" class="tabs">
+        <button data-tab="submit" class="active">Submit Bug</button>
+        <button data-tab="github">GitHub</button>
+        <button data-tab="data">Data</button>
+        <button data-tab="manual">Manual</button>
+        <button data-tab="models">Models</button>
+        <button data-tab="audit">Audit</button>
+      </nav>
+
+      <main>
+        <section data-content="submit"></section>
+        <section data-content="github" class="hidden"></section>
+        <section data-content="data" class="hidden"></section>
+        <section data-content="manual" class="hidden"></section>
+        <section data-content="models" class="hidden"></section>
+        <section data-content="audit" class="hidden"></section>
+      </main>
+    </template>
+
+    <template id="developer-template">
+      <header>
+        <div>
+          <h2 id="developer-name">Developer</h2>
+          <span class="badge dev">DEV</span>
+        </div>
+        <button id="developer-logout" class="secondary">Logout</button>
+      </header>
+
+      <main>
+        <section id="developer-stats" class="stats-grid"></section>
+        <section id="developer-bugs" class="panel"></section>
+      </main>
+    </template>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
